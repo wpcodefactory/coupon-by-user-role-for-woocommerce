@@ -1,48 +1,133 @@
-=== Coupon by User Role for WooCommerce ===
+=== Coupons by User Role for WooCommerce: Role Based Discounts & Coupon Restrictions ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
-Tags: woocommerce, coupon, user role, ecommerce
-Requires at least: 4.6
-Tested up to: 7.1
+Tags: woocommerce coupons, user role, role based discount, wholesale discount, coupon restrictions
+Requires at least: 6.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-WooCommerce coupons by user roles.
+Give each user role its own discount from the same WooCommerce coupon code, and choose which roles can use it.
 
 == Description ==
 
-**Coupon by User Role for WooCommerce** is a lightweight plugin that lets you:
+**Coupons by User Role for WooCommerce** lets one coupon code give 20% to wholesale customers, 10% to regular customers and nothing to guests. You set it in the coupon itself, next to the normal coupon amount.
 
-* **Disable** or **invalidate** selected (or all) **coupons** for selected user role(s).
-* Set **coupon amount** per user role.
+### One code, a different amount for each role ###
 
-### ✅ Coupon Availability by User Role ###
+* Set an amount for every role, also for guests and for roles added by other plugins.
+* Works for percentage, fixed cart and fixed product coupons.
+* Customers with two roles get the highest of their amounts, or the amount of their first role. You choose.
+* Orders you create or edit in the admin use the role of the order's customer, not yours.
 
-**Disable all coupons for selected user roles** - This will disable all coupons for selected user roles. Coupons will be disabled completely, including coupon code input field on the cart and checkout pages.
+### Choose who can use a coupon ###
 
-**Invalidate selected (or all) coupons for selected user roles** - This will invalidate selected (or all) coupons for selected user roles. Coupon code input field will still be available on the cart and checkout pages. In case if user with "wrong" user role will try to apply the coupon, plugin will display customizable "Coupon is not valid for your user role" message on frontend.
+* **Only these roles**: everybody else is refused.
+* **Not these roles**: these customers are refused, with exceptions for customers who also have another role.
+* Show your own message when a coupon is refused, for the whole shop or for one coupon.
+* Hide the coupon box completely for roles that already have their own prices.
+* Refuse every coupon for a role with one setting.
 
-### ✅ Coupon Amount by User Role ###
+### See and test your rules ###
 
-Sets **coupon amount** per user role.
+* One screen shows what every role gets from every coupon.
+* **Test**: pick a coupon and a role or customer to see the amount, or the reason and the message when it is refused.
 
-### 🗘 Feedback ###
+### Describe the offer, get a coupon ###
 
-* We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
+Write "20% for wholesale, 10% for everyone else, not for guests, until Friday" and AI fills in a draft coupon. You check it and publish it. AI is optional and uses WPFactory AI credits.
+
+### Pro version ###
+
+[Coupons by User Role for WooCommerce Pro](https://wpfactory.com/item/coupon-by-user-role-for-woocommerce/) adds:
+
+* **Automatic discounts** by role or customer, without a code, by category, product, minimum spend and dates.
+* **Coupons that apply by themselves** for the roles you choose.
+* **Limits for each role**: minimum spend, uses per customer, first day and last day.
+* **Named customers**: allow or refuse single customers, with their own amount.
+* **Report**: orders, discount and sales for each coupon and role.
+* **Copy, export and import** role rules between coupons and shops.
+
+### External services ###
+
+This plugin can connect to **WPFactory AI** (https://wpfactory.com), a service run by WPFactory, to turn a description of an offer into a draft coupon. Nothing is sent until a site administrator connects the site on WPFactory > AI Credits and somebody clicks "Create draft coupon".
+
+* It sends your description, the store name, language and currency, today's date, the names of your user roles, and the names of up to 100 product categories.
+* No customer or order data is sent.
+
+WPFactory AI terms: https://wpfactory.com/terms-and-conditions/ and privacy policy: https://wpfactory.com/privacy-policy/
+
+### More ###
+
+* Works with the classic and the block cart and checkout.
+* Works with the High-Performance Order Storage (HPOS) of WooCommerce.
 * [Visit plugin site](https://wpfactory.com/item/coupon-by-user-role-for-woocommerce/).
-
-### ℹ More ###
-
-* The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
 
 == Installation ==
 
-1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Start by visiting plugin settings at "WPFactory > Coupon by User Role".
+1. Install and activate the plugin. WooCommerce must be active.
+2. Open a coupon in Marketing > Coupons. Set the amounts in the General tab and the roles in the Usage restriction tab.
+3. Rules for the whole shop, the overview and the test are at WPFactory > Coupons by User Role.
+
+== Frequently Asked Questions ==
+
+= Do I need a separate coupon for each role? =
+
+No. One code can give every role its own amount. A role you leave empty gets the normal coupon amount.
+
+= Can I make a coupon for logged-in customers only? =
+
+Yes. Choose "Guest (not logged in)" under "Not these roles" in the coupon's Usage restriction tab.
+
+= Does it work with roles from other plugins? =
+
+Yes. Every role on your site is in the lists, for example roles made by a wholesale or membership plugin.
+
+= What happens when a customer has two roles? =
+
+You choose in Settings: the highest amount, or the amount of the first role of the account.
+
+= Can the message show the coupon code and the discount? =
+
+Yes. Use %coupon_code% and %discount% in the message.
+
+= I updated from version 2. Did my rules change? =
+
+No. Your coupons, amounts and rules are kept. The settings are now at WPFactory > Coupons by User Role, and the old link opens the new screen.
+
+== Screenshots ==
+
+1. What every role gets from every coupon, and "Describe the offer".
+2. An amount for each role in the coupon.
+3. Only these roles, not these roles, and the message.
+4. Test a coupon as any role or customer.
+5. Store rules for every coupon.
 
 == Changelog ==
+
+= 3.0.0 - 23/12/2026 =
+* New - One screen at WPFactory > Coupons by User Role that shows what every role gets from every coupon. The old settings link opens it.
+* New - Test: pick a coupon and a role or customer to see the amount, or why it is refused.
+* New - "Only these roles" in each coupon, next to "Not these roles".
+* New - Own refusal message for each coupon, and %discount% in messages (for example 10% or $5).
+* New - Role rules column in the coupon list.
+* New - Describe an offer in your own words and AI fills in a draft coupon (WPFactory AI credits).
+* New - Pro: Automatic discounts by role or customer, without a code, by category, product, minimum spend and dates.
+* New - Pro: Coupons that apply by themselves for the roles you choose.
+* New - Pro: Minimum spend, uses per customer, first day and last day for each role.
+* New - Pro: Allow or refuse named customers, with their own amount.
+* New - Pro: Report by coupon and role; copy, export and import role rules.
+* Improved - Role amounts and role rules are in the General and Usage restriction tabs of the coupon.
+* Improved - Customers with two roles can get the highest of their amounts.
+* Fix - Orders edited or recalculated by staff keep the discount of the customer's role.
+* Fix - Shop managers see every role, and saving a coupon no longer deletes amounts of roles they could not see.
+* Fix - Amounts with a decimal comma work, and wrong amounts no longer raise the total or stop the cart.
+* Fix - A coupon added before login is removed when the customer's role has no coupons.
+* Fix - "Apply coupon" on orders no longer disappears when coupons are hidden for the admin's role.
+* Dev - WPFactory AI - Library v1.8.0 added.
+* Dev - Requires WordPress 6.0.
+* Tested up to: 7.2.
 
 = 2.3.2 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -87,7 +172,7 @@ Sets **coupon amount** per user role.
 * Tested up to: 6.6.
 
 = 2.1.0 - 14/11/2023 =
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * Dev - Code refactoring.
 * WC tested up to: 8.2.
 * Tested up to: 6.4.
@@ -154,5 +239,5 @@ Sets **coupon amount** per user role.
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-This is the first release of the plugin.
+= 3.0.0 =
+New overview and test screen, "Only these roles", and correct discounts on orders edited by staff. Your coupons and rules are kept.

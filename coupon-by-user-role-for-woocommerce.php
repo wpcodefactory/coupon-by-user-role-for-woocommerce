@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: Coupon by User Role for WooCommerce
+ * Plugin Name: Coupons by User Role
  * Plugin URI: https://wpfactory.com/item/coupon-by-user-role-for-woocommerce/
- * Description: WooCommerce coupons by user roles.
- * Version: 2.3.2
+ * Description: Give each user role its own discount from the same coupon code, and choose which roles can use it.
+ * Version: 3.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
- * Requires at least: 4.6
+ * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: coupon-by-user-role-for-woocommerce
  * Domain Path: /langs
@@ -49,7 +49,7 @@ if ( 'coupon-by-user-role-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_COUPON_BY_USER_ROLE_VERSION' ) || define( 'ALG_WC_COUPON_BY_USER_ROLE_VERSION', '2.3.2' );
+defined( 'ALG_WC_COUPON_BY_USER_ROLE_VERSION' ) || define( 'ALG_WC_COUPON_BY_USER_ROLE_VERSION', '3.0.0' );
 
 /**
  * Plugin file.

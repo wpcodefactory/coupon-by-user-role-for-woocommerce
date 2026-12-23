@@ -2,21 +2,24 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Coupon by User Role for WooCommerce 2.3.2\n"
+"Project-Id-Version: Coupons by User Role 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/coupon-by-user-role-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:15:08+00:00\n"
+"POT-Creation-Date: 2026-12-23T11:47:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: coupon-by-user-role-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: coupon-by-user-role-for-woocommerce.php
-msgid "Coupon by User Role for WooCommerce"
+#: includes/admin/class-alg-wc-cbur-admin.php:125
+#: includes/admin/class-alg-wc-cbur-screens.php:79
+#: includes/class-alg-wc-cbur-ai.php:59
+msgid "Coupons by User Role"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: coupon-by-user-role-for-woocommerce.php
-msgid "WooCommerce coupons by user roles."
+msgid "Give each user role its own discount from the same coupon code, and choose which roles can use it."
 msgstr ""
 
 #. Author of the plugin
@@ -39,189 +42,1098 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role-core.php:218
-msgid "Select all"
+#. translators: %s: link to the plugin's screen.
+#: includes/admin/class-alg-wc-cbur-admin.php:238
+#, php-format
+msgid "Role amounts and role rules are now inside each coupon (General and Usage restriction). See all coupons and roles in one table: %s"
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role-core.php:222
-msgid "Deselect all"
+#: includes/admin/class-alg-wc-cbur-admin.php:239
+msgid "WPFactory > Coupons by User Role"
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role-core.php:363
-msgid "Guest"
+#: includes/admin/class-alg-wc-cbur-admin.php:258
+#: includes/admin/class-alg-wc-cbur-screens.php:72
+msgid "You cannot change coupon rules."
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role-core.php:510
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:163
-msgid "Coupon is not valid for your user role."
+#: includes/admin/class-alg-wc-cbur-admin.php:354
+msgid "Store rules saved."
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role.php:187
-msgid "Settings"
+#: includes/admin/class-alg-wc-cbur-admin.php:393
+msgid "Settings saved."
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role.php:192
-msgid "Go Pro"
+#: includes/admin/class-alg-wc-cbur-admin.php:405
+msgid "Tick \"Yes, delete the store rules\" to reset."
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role.php:235
-#: includes/settings/class-alg-wc-cbur-settings.php:33
-msgid "Coupon by User Role"
+#: includes/admin/class-alg-wc-cbur-admin.php:410
+msgid "Store rules deleted. Rules and amounts on coupons were not changed."
 msgstr ""
 
-#: includes/class-alg-wc-coupon-by-user-role.php:236
-msgid "Coupons & Discount by User Role: WooCommerce Role Pricing"
+#: includes/admin/class-alg-wc-cbur-admin.php:426
+msgid "The role data saved on your coupons is on."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:33
-msgid "Amounts"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:57
+msgid "These fields are switched off for the whole store, so they change nothing in the cart."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:49
-msgid "Coupon Amount by User Role"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:58
+msgid "Open settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:54
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-amounts.php:35
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:78
 msgid "Amount by user role"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:55
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:55
-msgid "Enable section"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:79
+msgid "Give a role its own amount with the same coupon code. Leave a role empty to give it the coupon amount above. 0 means no discount."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:68
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:124
-msgid "Per Coupon"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:85
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:423
+msgid "Amount"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:73
-msgid "Amount per coupon"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:74
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:130
-msgid "Enable"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-amounts.php:75
-msgid "This will add \"Amount by user role\" tab to each coupon's admin edit page."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:33
-msgid "Availability"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:49
-msgid "Coupon Availability by User Role"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:54
-msgid "Availability by user role"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:68
-msgid "All Coupons"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:73
-msgid "Disable all coupons for selected user roles"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:74
-msgid "This will disable all coupons for selected user roles. Coupons will be disabled completely, including coupon code input field on the cart and checkout pages."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:84
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:106
-msgid "Exceptions."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:85
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:107
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-invalidate.php:84
-msgid "This is useful if user can have multiple roles at once on your site."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:95
-msgid "Invalidate all coupons for selected user roles"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:96
-msgid "This will invalidate all coupons for selected user roles. Coupon code input field will still be available on the cart and checkout pages."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:129
-msgid "Invalidate per coupon"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:131
-msgid "This will add \"Invalidate by user role\" tab to each coupon's admin edit page."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:144
-msgid "Message"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:149
-msgid "\"Coupon is not valid\" message"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:150
-msgid "Message that will be displayed for invalid coupons by user role."
-msgstr ""
-
-#. Translators: %s: Placeholder list.
-#: includes/settings/class-alg-wc-cbur-settings-availability.php:153
+#. translators: %s: role name.
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:87
 #, php-format
-msgid "Available placeholders: %s."
+msgid "Amount for %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-amounts.php:63
-msgid "Can be zero."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:119
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:350
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:355
+msgid "User roles"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-amounts.php:64
-msgid "Ignored if empty."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:124
+msgid "Only these roles"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-invalidate.php:33
-msgid "Invalidate by user role"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:126
+msgid "Any role"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-invalidate.php:64
-msgid "Invalidate for roles"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:127
+msgid "Only customers with one of these roles can use this coupon. Best choice for private coupons: visitors who are not logged in cannot use it."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-invalidate.php:72
-msgid "Invalidate coupon for selected user roles."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:131
+msgid "Not these roles"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon-invalidate.php:76
-msgid "Exceptions"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:133
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:140
+msgid "No role"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings-per-coupon.php:264
-msgid "Link expired."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:134
+msgid "Customers with one of these roles cannot use this coupon. They could still log out and use it as a guest, so add Guest too if that matters."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings.php:75
-msgid "Reset Settings"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:138
+#: includes/admin/class-alg-wc-cbur-screens.php:426
+#: includes/admin/class-alg-wc-cbur-screens.php:430
+msgid "Except customers who also have"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings.php:80
-msgid "Reset section settings"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:141
+msgid "For customers with two roles: one of these roles lifts the block above."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings.php:81
-msgid "Reset"
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:146
+#: includes/admin/class-alg-wc-cbur-screens.php:432
+#: includes/admin/class-alg-wc-cbur-screens.php:433
+msgid "Message when refused"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings.php:82
-msgid "Check the box and save changes to reset."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:148
+msgid "Empty: the message from Store rules"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cbur-settings.php:122
-msgid "Your settings have been reset."
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:149
+msgid "Shown when a role cannot use this coupon. You can use:"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:203
+msgid "The page was open for too long, so the user role fields were not changed. Please set them again."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:328
+#, php-format
+msgid "Amount not saved for: %s. Use a number from 0, for example 12.5, and not more than 100 for a percentage."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:394
+#, php-format
+msgid "Only: %s"
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/class-alg-wc-cbur-coupon-fields.php:396
+#, php-format
+msgid "Not: %s"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:55
+msgid "Coupons"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:56
+#: includes/admin/class-alg-wc-cbur-screens.php:416
+msgid "Store rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:57
+#: includes/admin/class-alg-wc-cbur-screens.php:615
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:377
+msgid "Automatic discounts"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:58
+#: includes/admin/class-alg-wc-cbur-screens.php:560
+msgid "Test"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:59
+msgid "Report"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:60
+#: includes/admin/class-alg-wc-cbur-screens.php:656
+#: includes/class-alg-wc-coupon-by-user-role.php:201
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:80
+msgid "for WooCommerce"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:80
+msgid "Pro"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:83
+#: includes/class-alg-wc-coupon-by-user-role.php:206
+msgid "Get Pro"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:86
+msgid "Coupons by User Role sections"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:102
+msgid "Coupons are switched off in WooCommerce > Settings > General, so no coupon or discount on this screen works in your shop."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:191
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:403
+msgid "On"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:192
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:403
+msgid "Off"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:212
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:487
+msgid "Choose roles"
+msgstr ""
+
+#. translators: %s: plugin name with a link.
+#: includes/admin/class-alg-wc-cbur-screens.php:242
+#, php-format
+msgid "You will need %s to use this."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:261
+#: includes/admin/class-alg-wc-cbur-screens.php:340
+msgid "Coupons by role"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:262
+msgid "What each role gets from each coupon. Open a coupon to change it: amounts are in the General tab, who may use it is in Usage restriction."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:290
+msgid "All coupons"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:291
+msgid "Add coupon"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:293
+#: includes/admin/class-alg-wc-cbur-screens.php:537
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:718
+msgid "Coupon code"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:293
+msgid "Search coupons"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:294
+msgid "Only coupons with role rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:295
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:677
+msgid "Show"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:298
+msgid "No coupon matches"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:298
+msgid "No coupons yet"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:299
+msgid "Change the search or show all coupons."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:299
+msgid "Add a coupon, then give each role its own amount."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:304
+msgid "Pages"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:340
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:683
+msgid "Coupon"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:340
+msgid "Normal amount"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:349
+msgid "(no code)"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:352
+msgid "Not published"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:354
+msgid "Expired"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:364
+msgid "No coupons"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:364
+msgid "Not allowed"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:364
+msgid "Blocked"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:373
+msgid "Bold: the role has its own amount. Roles without any rule are not shown; they get the normal amount."
+msgstr ""
+
+#. translators: %s: number of coupons.
+#: includes/admin/class-alg-wc-cbur-screens.php:395
+#, php-format
+msgid "%s coupon has saved role amounts or blocked roles that were switched off before this update, so they still change nothing in your shop."
+msgid_plural "%s coupons have saved role amounts or blocked roles that were switched off before this update, so they still change nothing in your shop."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:400
+msgid "Turn them on"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:401
+msgid "Keep them off"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:417
+msgid "Rules for every coupon in the shop. To allow or block roles for one coupon, open that coupon."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:420
+msgid "Role rules are switched off in Settings, so these rules change nothing right now."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:422
+msgid "For customers with two roles: one of these roles lifts the rule above."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:424
+msgid "No coupons at all"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:424
+msgid "These roles do not see the coupon box in the cart and checkout, and no coupon works for them. Useful for wholesale customers who already have their own prices."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:425
+msgid "Hide coupons for"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:428
+msgid "Refuse every coupon with a message"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:428
+msgid "These roles still see the coupon box, and get the message below when they enter a code."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:429
+msgid "Refuse coupons for"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:432
+msgid "Shown when a role cannot use a coupon. A coupon can have its own message in its Usage restriction tab."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:433
+#: includes/class-alg-wc-coupon-by-user-role-core.php:720
+msgid "Coupon is not valid for your user role."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:434
+msgid "You can use:"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:434
+msgid "(for example 10% or $5)"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:434
+msgid "(only the number)"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:436
+msgid "Save store rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:457
+msgid "Store rules hide coupons for this role."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:458
+msgid "This role is refused, either in Store rules or under \"Not these roles\" in the coupon."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:459
+msgid "The coupon has \"Only these roles\", and this customer has none of them."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:462
+msgid "Refused by a role rule."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:519
+msgid "Test a coupon"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:520
+msgid "See what a customer gets from a coupon and which rule decides. Nothing is changed."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:541
+msgid "Customer"
+msgstr ""
+
+#. translators: %s: role name.
+#: includes/admin/class-alg-wc-cbur-screens.php:545
+#, php-format
+msgid "Role: %s"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:547
+msgid "One customer"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:548
+msgid "Find the customer"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:548
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:134
+msgid "Name or email"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:566
+msgid "Choose the customer to test with."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:571
+msgid "There is no published coupon with this code."
+msgstr ""
+
+#. translators: %s: discount, for example 10%.
+#: includes/admin/class-alg-wc-cbur-screens.php:583
+#, php-format
+msgid "Gets %s off"
+msgstr ""
+
+#. translators: %s: discount, for example 10%.
+#: includes/admin/class-alg-wc-cbur-screens.php:583
+msgid "Gets no discount (amount 0)"
+msgstr ""
+
+#. translators: %s: role name.
+#: includes/admin/class-alg-wc-cbur-screens.php:586
+#, php-format
+msgid "From the amount for the role %s."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:588
+msgid "No amount for this role, so the normal coupon amount is used."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:592
+msgid "Refused"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:594
+msgid "The customer reads:"
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/class-alg-wc-cbur-screens.php:598
+#, php-format
+msgid "Roles of this customer: %s."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/class-alg-wc-cbur-screens.php:598
+msgid "WooCommerce's own limits, such as the expiry date, products and total uses, are checked in the cart as always."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:599
+msgid "Open this coupon"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:616
+msgid "Give a role a discount without a coupon code. It shows as its own line in the cart."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:618
+msgid "New automatic discount"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:621
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:411
+msgid "Name in the cart"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:621
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:411
+msgid "Wholesale discount"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:622
+msgid "Percent off"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:623
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:487
+msgid "For these roles"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:623
+msgid "Also by category, product, minimum spend and dates."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:635
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:669
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:682
+msgid "Coupon use by role"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:636
+msgid "Orders, discount and sales for each coupon and role."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:638
+msgid "Choose a period"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:640
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:672
+msgid "Period"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:640
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:656
+msgid "How role amounts and role rules work in the whole shop."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:658
+msgid "Customers with two roles"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:658
+msgid "Which amount counts when both roles have their own amount in a coupon."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:659
+msgid "The highest amount"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:659
+msgid "The first role of the account"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:661
+msgid "Amounts by role"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:661
+msgid "Off: every customer gets the normal coupon amount. Saved role amounts are kept."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:662
+msgid "Role rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:662
+msgid "Off: no store rule and no coupon rule about roles is used. Everything is kept."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:663
+msgid "Role rules saved on coupons"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:663
+msgid "Off: only the store rules are used."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:670
+msgid "Save settings"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:680
+msgid "Copy, export and import role rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:682
+msgid "Export"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:685
+#: includes/admin/class-alg-wc-cbur-screens.php:687
+msgid "Reset store rules"
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:685
+msgid "Deletes the roles and the message on the Store rules tab. Amounts and rules on coupons stay."
+msgstr ""
+
+#: includes/admin/class-alg-wc-cbur-screens.php:687
+msgid "Yes, delete the store rules"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:148
+msgid "Turn on AI"
+msgstr ""
+
+#. translators: %s: number of credits.
+#: includes/class-alg-wc-cbur-ai.php:152
+#, php-format
+msgid "about %s credit"
+msgid_plural "about %s credits"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-alg-wc-cbur-ai.php:213
+msgid "Turn on AI first: connect this site on WPFactory > AI Credits."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:218
+msgid "WPFactory AI does not run Coupons by User Role tasks yet. Nothing was charged. Please try again later."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:233
+msgid "The AI needed more room than this request allows, so nothing was charged. Try a shorter description."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:235
+msgid "The AI answer was empty, so nothing was charged. Try again."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:261
+msgid "Describe the offer, get a coupon"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:262
+msgid "Write it in your own words. AI fills in a draft coupon for you to check. Customers cannot use it until you publish it."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:264
+msgid "Your offer"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:264
+msgid "Example: 20% for wholesale, 10% for everyone else, not for guests, until Friday"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:265
+msgid "Create draft coupon"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:377
+msgid "Your account cannot add coupons."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:382
+msgid "Write your offer first."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:441
+msgid "The AI could not turn this into a coupon, so nothing was charged. Name an amount, for example \"10% for customers\"."
+msgstr ""
+
+#. translators: %s: what the AI could not do.
+#: includes/class-alg-wc-cbur-ai.php:443
+#, php-format
+msgid "The AI could not turn this into a coupon, so nothing was charged. It said: %s"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:485
+msgid "WooCommerce could not save the draft coupon, so nothing was charged."
+msgstr ""
+
+#. translators: %s: discount amount.
+#: includes/class-alg-wc-cbur-ai.php:569
+#, php-format
+msgid "All other roles: %s"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-alg-wc-cbur-ai.php:573
+#, php-format
+msgid "Last day: %s"
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:575
+msgid "AI filled in this draft. Check the General and Usage restriction tabs, then publish it."
+msgstr ""
+
+#: includes/class-alg-wc-cbur-ai.php:580
+msgid "Not in this coupon:"
+msgstr ""
+
+#: includes/class-alg-wc-coupon-by-user-role-core.php:552
+msgid "Guest (not logged in)"
+msgstr ""
+
+#. translators: %s: role key.
+#: includes/class-alg-wc-coupon-by-user-role-core.php:559
+#, php-format
+msgid "%s (deleted role)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:89
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:424
+msgid "Minimum spend"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:90
+msgid "Uses per customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:91
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:425
+msgid "First day"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:92
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:426
+msgid "Last day"
+msgstr ""
+
+#. translators: %s: role name.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:95
+#, php-format
+msgid "Limits for %s"
+msgstr ""
+
+#. translators: %s: role name.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:95
+msgid "Limits"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:116
+msgid "Applies by itself for"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:118
+msgid "No role: customers type the code"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:119
+msgid "These customers get the coupon in the cart without typing the code, as soon as the cart meets its rules. They can remove it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:155
+msgid "Only these customers"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:155
+msgid "With \"Only these roles\" set too, a customer needs one of the two. Named customers can use the coupon even when their role is blocked."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:156
+msgid "Not these customers"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:156
+msgid "These customers can never use this coupon while logged in."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:165
+msgid "Amount for these customers"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:167
+msgid "Same as their role"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:168
+msgid "An own amount for the customers in \"Only these customers\"."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:244
+#, php-format
+msgid "Limits not saved for: %s. The minimum spend must be a number, and the last day must not be before the first day."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:265
+msgid "\"Amount for these customers\" was not saved. Use a number from 0, and not more than 100 for a percentage."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:297
+#, php-format
+msgid "Applies by itself: %s"
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:302
+#, php-format
+msgid "Limits: %s"
+msgstr ""
+
+#. translators: %s: number of customers.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:307
+#, php-format
+msgid "%s named customer"
+msgid_plural "%s named customers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:326
+msgid "Cart subtotal"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:326
+msgid "Only needed to test a minimum spend."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:341
+msgid "The customer is under \"Not these customers\" in the coupon."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:342
+msgid "The coupon has \"Only these customers\", and this customer is not one of them."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:343
+msgid "The cart is under the minimum spend for this role."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:344
+msgid "The customer has used this coupon as often as their role allows."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:345
+msgid "Today is outside the dates for this role."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:361
+msgid "From \"Amount for these customers\" in the coupon."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:378
+msgid "Give a role a discount without a coupon code. It shows as its own line in the cart, checkout and order. When several match, the customer gets all of them."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:399
+msgid "Add an automatic discount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:408
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:409
+msgid "Use this discount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:415
+msgid "Kind"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:418
+msgid "Percent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:419
+msgid "Amount off the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:420
+msgid "Amount off each item"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:430
+msgid "With a coupon in the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:433
+msgid "Give both"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:434
+msgid "Only the coupon counts"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:440
+msgid "Products on sale"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:443
+msgid "Discount them too"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:444
+msgid "No discount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:449
+msgid "And for these customers"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:451
+msgid "Only these categories"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:451
+msgid "Every category"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:461
+msgid "Only these products"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:461
+msgid "Every product"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:471
+msgid "Delete this automatic discount?"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:471
+msgid "Delete"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:473
+msgid "Add discount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:473
+msgid "Save discount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:548
+msgid "Automatic discount deleted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:574
+msgid "Give the discount a name."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:576
+msgid "The amount must be a number above 0, and not more than 100 for a percentage."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:578
+msgid "Choose at least one role or customer."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:580
+msgid "The last day is before the first day."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:582
+msgid "The minimum spend must be a number."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:590
+msgid "A coupon or another automatic discount already has this name. Choose another one."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:594
+msgid "Not saved."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:598
+msgid "Automatic discount saved."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:670
+msgid "Paid and processing orders with a coupon or an automatic discount. Customers count under the role they have today."
+msgstr ""
+
+#. translators: %s: number of days.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:675
+#, php-format
+msgid "Last %s day"
+msgid_plural "Last %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:679
+msgid "No coupon was used in this period"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:679
+msgid "Choose a longer period, or come back after the first orders."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:683
+msgid "Role"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:683
+msgid "Orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:683
+msgid "Discount given"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:683
+msgid "Net sales of these orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:713
+msgid "Copy role rules to other coupons"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:713
+msgid "Role amounts, role rules, limits, named customers and the message. The rules the other coupons have now are replaced."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:716
+msgid "From"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:716
+msgid "To"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:724
+msgid "Replace the role rules of the chosen coupons?"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:724
+msgid "Copy rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:726
+msgid "Export and import role rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:726
+msgid "A CSV file with one line per coupon and role. Import changes only coupons whose code is in the file and already exists here. Named customers are not in the file."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:728
+msgid "Export CSV"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:730
+msgid "CSV file"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:730
+msgid "Import CSV"
+msgstr ""
+
+#. translators: %s: number of coupons.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:770
+#, php-format
+msgid "Rules copied to %s coupon."
+msgid_plural "Rules copied to %s coupons."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of coupons.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:773
+#, php-format
+msgid "%s coupon was left alone because one of the two is a percentage and the other is a fixed amount."
+msgid_plural "%s coupons were left alone because one of the two is a percentage and the other is a fixed amount."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:858
+msgid "Choose a CSV file first."
+msgstr ""
+
+#. translators: %s: number of coupons.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:865
+#, php-format
+msgid "Role rules of %s coupon imported."
+msgid_plural "Role rules of %s coupons imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: line numbers.
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:868
+#, php-format
+msgid "Lines left out (unknown coupon or role, or a wrong value): %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-admin.php:890
+msgid "This file has no \"coupon\" and \"role\" columns. Export first to see the format."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-automatic.php:232
+msgid "This discount is not available for your cart."
+msgstr ""
+
+#. translators: %s: amount.
+#: includes/pro/class-alg-wc-cbur-pro-rules.php:197
+#, php-format
+msgid "Spend at least %s to use this coupon."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-rules.php:198
+msgid "You have already used this coupon."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cbur-pro-rules.php:199
+msgid "This coupon is not available for your account today."
 msgstr ""
