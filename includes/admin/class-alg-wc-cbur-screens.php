@@ -106,8 +106,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		/**
 		 * White bar at the top of the page: logo, name, version, links and tabs.
 		 *
-		 * @version x.x.x
-		 * @since   x.x.x
+		 * @version 3.1.0
+		 * @since   3.1.0
 		 *
 		 * @param string $tab Open tab.
 		 */
@@ -251,8 +251,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		/**
 		 * Head of a card that is only in Pro: badge and "Unlock with Pro" button.
 		 *
-		 * @version x.x.x
-		 * @since   x.x.x
+		 * @version 3.1.0
+		 * @since   3.1.0
 		 *
 		 * @param string $title Title.
 		 */
@@ -264,8 +264,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		/**
 		 * "Do more with Pro" box of the free plugin.
 		 *
-		 * @version x.x.x
-		 * @since   x.x.x
+		 * @version 3.1.0
+		 * @since   3.1.0
 		 */
 		public static function pro_box() {
 			echo '<aside class="wpf-cbur-card wpf-cbur-pro-box"><h2>' . esc_html__( 'Do more with Pro', 'coupon-by-user-role-for-woocommerce' ) . '</h2><ul>';

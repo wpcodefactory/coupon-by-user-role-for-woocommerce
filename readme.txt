@@ -4,7 +4,7 @@ Tags: woocommerce coupons, user role, role based discount, wholesale discount, c
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,12 @@ No. Your coupons, amounts and rules are kept. The settings are now at WPFactory 
 5. Store rules for every coupon.
 
 == Changelog ==
+
+= 3.1.0 - 26/12/2026 =
+* Improved - The plugin screens have a simpler design that matches WordPress. Settings, coupons and rules stay the same.
+* Improved - The tabs stay easy to reach on phones, and the credits, documentation and support links are in the header.
+* Improved - Right-to-left languages: switches and borders are on the correct side.
+* Fix - Pro: Pressing Enter in an automatic discount saves it instead of asking to delete it.
 
 = 3.0.0 - 23/12/2026 =
 * New - One screen at WPFactory > Coupons by User Role that shows what every role gets from every coupon. The old settings link opens it.
@@ -238,6 +244,9 @@ No. Your coupons, amounts and rules are kept. The settings are now at WPFactory 
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.1.0 =
+Simpler design for the plugin screens. Your coupons, rules and settings stay the same.
 
 = 3.0.0 =
 New overview and test screen, "Only these roles", and correct discounts on orders edited by staff. Your coupons and rules are kept.
