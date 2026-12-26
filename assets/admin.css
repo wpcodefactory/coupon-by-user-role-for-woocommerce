@@ -168,13 +168,14 @@
 .woocommerce_options_panel .cbur-roles input[type=text], .woocommerce_options_panel .cbur-roles input[type=number], .woocommerce_options_panel .cbur-roles input[type=date] { float: none; width: 110px; min-height: 30px; }
 .woocommerce_options_panel .cbur-roles input[type=date] { width: 136px; }
 .woocommerce_options_panel .cbur-field .select2-container { min-width: 50%; }
-.cbur-roles .cbur-note { margin: 6px 0; padding: 8px 12px; border-left: 4px solid #dba617; background: #fcf9e8; }
+.cbur-roles .cbur-note { margin: 6px 0; padding: 8px 12px; border-inline-start: 4px solid #dba617; background: #fcf9e8; }
 @media (max-width: 600px) { .cbur-roles .cbur-row .cbur-role { flex-basis: 100%; } }
 
 /* Pro limits fold away until they are used. */
 .cbur-roles .cbur-limits { flex: 1 1 260px; }
 .cbur-roles .cbur-limits summary { cursor: pointer; color: var(--wp-admin-theme-color, #2271b1); padding: 4px 0; width: max-content; }
-.cbur-roles .cbur-limits label { display: inline-block; margin: 0 12px 6px 0; }
+.cbur-roles .cbur-limits label { display: inline-block; margin: 0 0 6px; margin-inline-end: 12px; }
+.cbur-roles .cbur-limits label input { margin-inline-start: 6px; }
 /* One field per role: the row name is enough. */
 .cbur-roles .cbur-row > label:only-of-type > span { display: none; }
 
