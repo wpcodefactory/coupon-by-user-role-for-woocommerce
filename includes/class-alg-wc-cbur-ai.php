@@ -93,7 +93,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_AI' ) ) :
 		 * @return string
 		 */
 		public static function pill() {
-			return ( self::lib() && self::lib()->is_connected() ? '<div class="wpf-cbur-pill">' . wp_kses_post( self::lib()->pill( self::PRODUCT ) ) . '</div>' : '' );
+			return ( self::lib() && self::lib()->is_connected() ? wp_kses_post( self::lib()->pill( self::PRODUCT ) ) : '' );
 		}
 
 		/**
@@ -144,13 +144,13 @@ if ( ! class_exists( 'Alg_WC_CBUR_AI' ) ) :
 		public static function button( $label, $credits ) {
 			if ( ! self::ready() ) {
 				$url = ( self::lib() && method_exists( self::lib(), 'admin_url' ) ? self::lib()->admin_url() : admin_url( 'admin.php?page=wpfactory-ai' ) );
-				echo '<a class="wpf-cbur-btn secondary wpf-cbur-ai" href="' . esc_url( $url ) . '">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
+				echo '<a class="button wpf-cbur-ai" href="' . esc_url( $url ) . '">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
 					'<span class="wpf-cbur-sub-inline">' . esc_html__( 'Turn on AI', 'coupon-by-user-role-for-woocommerce' ) . '</span></a>';
 				return;
 			}
 			/* translators: %s: number of credits. */
 			$cost = sprintf( _n( 'about %s credit', 'about %s credits', $credits, 'coupon-by-user-role-for-woocommerce' ), number_format_i18n( $credits ) );
-			echo '<button class="wpf-cbur-btn secondary wpf-cbur-ai" type="submit">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
+			echo '<button class="button wpf-cbur-ai" type="submit">' . wp_kses( self::icon(), self::icon_html() ) . esc_html( $label ) .
 				'<span class="wpf-cbur-sub-inline">' . esc_html( $cost ) . '</span></button>';
 		}
 

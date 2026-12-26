@@ -1,192 +1,161 @@
-/* Coupon by User Role admin: WPFactory house style, scoped to .wpf-cbur. */
-body.wpf-cbur-screen #wpcontent,
-body.wpf-cbur-screen #wpbody-content { background: #F7F4EA; }
-
+/* Coupons by User Role admin: plain WordPress look, scoped to our own classes. Loaded on the plugin's page and the coupon screens. */
 .wpf-cbur {
-	--paper: #F7F4EA;
-	--card: #fff;
-	--ink: #171509;
-	--muted: #5E5A4C;
-	--line: #E6E0CF;
-	--soft: #F0ECE0;
-	--blue: #6BBFFF;
-	--blue-ink: #0B4F86;
-	--ok: #E3F4E6; --ok-ink: #1E6B2E;
-	--warn: #FFF1C7; --warn-ink: #7A5200;
-	--bad: #FDDCD8; --bad-ink: #9B1C14;
-	--info: #E4F2FF; --info-ink: #0B4F86;
-	--r: 22px;
-	color: var(--ink);
-	font-size: 14px;
-	line-height: 1.5;
-	max-width: 1180px;
-	margin: 0 20px 40px 0;
+	--cbur-accent: var(--wp-admin-theme-color, #2271b1);
+	--cbur-line: #e0e0e0;
+	--cbur-muted: #646970;
+	max-width: 1000px;
 }
+.wpf-cbur:has(.has-pro-box) { max-width: 1320px; }
 .wpf-cbur *, .wpf-cbur *::before, .wpf-cbur *::after { box-sizing: border-box; }
 .wpf-cbur [hidden] { display: none !important; }
-.wpf-cbur a { color: var(--blue-ink); }
-.wpf-cbur a:focus, .wpf-cbur button:focus, .wpf-cbur input:focus, .wpf-cbur select:focus, .wpf-cbur summary:focus { outline: 2px solid var(--blue-ink); outline-offset: 2px; box-shadow: none; }
-.wpf-cbur h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 0 8px; }
 
-/* Top bar and tabs */
-.wpf-cbur .wpf-cbur-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 10px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-brand { display: flex; align-items: center; gap: 10px; }
-.wpf-cbur .brand-mark { width: 32px; height: 32px; display: block; border-radius: 8px; }
-.wpf-cbur .wpf-cbur-brand strong { display: block; font-size: 16px; line-height: 1.2; }
-.wpf-cbur .wpf-cbur-brand span { display: block; color: var(--muted); font-size: 12px; }
-.wpf-cbur .wpf-cbur-tabs { display: flex; gap: 4px; box-shadow: inset 0 -1px 0 var(--line); overflow-x: auto; overflow-y: hidden; margin-bottom: 18px; scrollbar-width: thin; }
-.wpf-cbur .wpf-cbur-tabs a { display: inline-block; padding: 10px 14px; text-decoration: none; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
-.wpf-cbur .wpf-cbur-tabs a:hover { color: var(--ink); }
-.wpf-cbur .wpf-cbur-tabs a.on { color: var(--ink); border-bottom-color: var(--ink); }
-.wpf-cbur hr.wp-header-end { display: none; }
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.wpf-cbur-header { margin-inline-start: -20px; padding: 14px 22px 0; border-bottom: 1px solid #e0e0e0; background: #fff; }
+.wpf-cbur-header + .wpf-cbur { margin-top: 20px; }
+.wpf-cbur-header__top { display: flex; align-items: center; gap: 14px; }
+.wpf-cbur-header__top img { flex: none; width: 40px; height: 40px; }
+.wpf-cbur-header__name { flex: 1; min-width: 0; }
+.wpf-cbur-header__name a { display: block; color: #1d2327; font-size: 16px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.wpf-cbur-header__name a:hover { color: var(--wp-admin-theme-color, #2271b1); }
+.wpf-cbur-header__name span { display: block; color: #646970; font-size: 12px; line-height: 1.5; }
+.wpf-cbur-header__links { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.wpf-cbur-header__links a { text-decoration: none; }
+.wpf-cbur-header__links a:hover { text-decoration: underline; }
+.wpf-cbur-header__tabs { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 8px; }
+.wpf-cbur-header__tabs a { padding: 9px 0; margin-bottom: -1px; border-bottom: 3px solid transparent; color: #50575e; font-size: 13px; white-space: nowrap; text-decoration: none; }
+.wpf-cbur-header__tabs a:hover { color: #1d2327; }
+.wpf-cbur-header__tabs a.current { border-color: var(--wp-admin-theme-color, #2271b1); color: #1d2327; font-weight: 600; }
 
 /* Page head */
-.wpf-cbur .wpf-cbur-head { margin: 4px 0 16px; }
-.wpf-cbur .wpf-cbur-head h1 { font-size: 24px; line-height: 1.25; font-weight: 700; margin: 0 0 4px; padding: 0; color: var(--ink); }
-.wpf-cbur .wpf-cbur-head p { margin: 0; color: var(--muted); max-width: 780px; }
+.wpf-cbur .wpf-cbur-head { margin: 0 0 16px; }
+.wpf-cbur .wpf-cbur-head h1 { margin: 0; padding: 0; }
+.wpf-cbur .wpf-cbur-head p { max-width: 760px; margin: 4px 0 0; color: #50575e; }
+.wpf-cbur .wpf-cbur-banner { margin: 0 0 16px; }
 
 /* Cards */
-.wpf-cbur .wpf-cbur-card { background: var(--card); border-radius: var(--r); box-shadow: 0 1px 2px rgba(23, 21, 9, .06); margin: 0 0 18px; overflow: hidden; }
-.wpf-cbur .wpf-cbur-card > .wpf-cbur-row { padding: 16px 22px; border: 0; }
-.wpf-cbur .wpf-cbur-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 18px 22px 8px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-card-head > div { min-width: 0; flex: 1 1 320px; }
-.wpf-cbur .wpf-cbur-card-head h2 { font-size: 16px; margin: 0; color: var(--ink); }
-.wpf-cbur .wpf-cbur-card-head p { margin: 4px 0 0; color: var(--muted); }
-.wpf-cbur .wpf-cbur-card-body { padding: 12px 22px 18px; }
-.wpf-cbur details > summary { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 16px 22px; cursor: pointer; list-style: none; }
+.wpf-cbur .wpf-cbur-card { margin: 0 0 20px; border: 1px solid var(--cbur-line); border-radius: 8px; background: #fff; }
+.wpf-cbur .wpf-cbur-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 16px 24px; border-bottom: 1px solid var(--cbur-line); }
+.wpf-cbur .wpf-cbur-card-head > div { flex: 1 1 170px; min-width: 0; }
+.wpf-cbur .wpf-cbur-card h2 { margin: 0; font-size: 15px; line-height: 1.4; }
+.wpf-cbur .wpf-cbur-card-head p { max-width: 760px; margin: 6px 0 0; color: #50575e; }
+.wpf-cbur .wpf-cbur-card-body, .wpf-cbur .wpf-cbur-preview-form, .wpf-cbur .wpf-cbur-result { padding: 16px 24px; }
+.wpf-cbur .wpf-cbur-empty { padding: 24px; color: var(--cbur-muted); }
+.wpf-cbur .wpf-cbur-empty h2 { margin-bottom: 6px; color: #1d2327; }
+.wpf-cbur .wpf-cbur-result .big { margin: 0 0 8px; font-size: 23px; line-height: 1.3; }
+.wpf-cbur .wpf-cbur-result p:last-child { margin-bottom: 0; }
+.wpf-cbur details > summary { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 14px 24px; cursor: pointer; list-style: none; }
 .wpf-cbur details > summary::-webkit-details-marker { display: none; }
-.wpf-cbur details > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; flex: none; }
-.wpf-cbur details[open] > summary::before { transform: rotate(45deg); }
-.wpf-cbur details > summary h2 { font-size: 16px; margin: 0; }
-.wpf-cbur details > summary .wpf-cbur-sub { flex: 1 1 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wpf-cbur details > summary::before { content: "\f345"; flex: none; color: var(--cbur-muted); font: 16px/1 dashicons; }
+.wpf-cbur details[open] > summary::before { content: "\f347"; }
+.wpf-cbur details[open] > summary { border-bottom: 1px solid var(--cbur-line); }
+.wpf-cbur details > summary .wpf-cbur-sub { flex: 1 1 200px; min-width: 0; overflow: hidden; color: var(--cbur-muted); text-overflow: ellipsis; white-space: nowrap; }
 
-/* Buttons */
-.wpf-cbur .wpf-cbur-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; line-height: 1.2; background: none; white-space: nowrap; }
-.wpf-cbur .wpf-cbur-btn.primary { background: var(--blue); color: var(--blue-ink); }
-.wpf-cbur .wpf-cbur-btn.primary:hover { background: #57b3f8; }
-.wpf-cbur .wpf-cbur-btn.secondary { background: var(--card); border-color: var(--line); color: var(--ink); }
-.wpf-cbur .wpf-cbur-btn.secondary:hover { border-color: var(--muted); }
-.wpf-cbur .wpf-cbur-btn.small { min-height: 30px; padding: 0 14px; font-size: 13px; }
-.wpf-cbur .wpf-cbur-btn.link { color: var(--blue-ink); padding: 0 8px; }
-.wpf-cbur .wpf-cbur-btn.danger { color: var(--bad-ink); }
-.wpf-cbur .wpf-cbur-btn.danger:not(.link) { border-color: #F2B8B1; background: var(--card); }
-.wpf-cbur .wpf-cbur-btn[disabled] { opacity: .5; cursor: default; }
-.wpf-cbur .wpf-cbur-actions { margin: 0 0 18px; display: flex; gap: 10px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-card .wpf-cbur-actions { margin: 14px 22px 18px; }
-.wpf-cbur .wpf-cbur-row-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.wpf-cbur .wpf-cbur-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 0; }
+/* Buttons. The Save bar stays in view. */
+.wpf-cbur .wpf-cbur-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
+.wpf-cbur .wpf-cbur-save { position: sticky; z-index: 10; bottom: 0; margin: 0 0 20px; padding: 12px 0; background: #f0f0f1; box-shadow: 0 -1px 0 var(--cbur-line); }
+.wpf-cbur .wpf-cbur-row-actions { position: sticky; z-index: 10; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px -24px -16px; padding: 12px 24px; border-top: 1px solid var(--cbur-line); border-radius: 0 0 8px 8px; background: #fff; }
+.wpf-cbur .button.wpf-cbur-delete { border-color: #b32d2e; color: #b32d2e; }
+.wpf-cbur .button.wpf-cbur-delete:hover, .wpf-cbur .button.wpf-cbur-delete:focus { border-color: #8a2424; background: #fcf0f1; color: #8a2424; }
+.wpf-cbur .wpf-cbur-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
+.wpf-cbur .wpf-cbur-banner .wpf-cbur-inline { margin: 0 0 10px; }
 
-/* Banners and states */
-.wpf-cbur .wpf-cbur-banner { border-radius: 14px; padding: 10px 16px; margin: 0 0 14px; background: var(--info); color: var(--info-ink); }
-.wpf-cbur .wpf-cbur-banner p { margin: 0; }
-.wpf-cbur .wpf-cbur-banner.ok { background: var(--ok); color: var(--ok-ink); }
-.wpf-cbur .wpf-cbur-banner.warn { background: var(--warn); color: var(--warn-ink); }
-.wpf-cbur .wpf-cbur-banner.bad { background: var(--bad); color: var(--bad-ink); }
-.wpf-cbur .wpf-cbur-state { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EFECE3; color: var(--muted); }
-.wpf-cbur .wpf-cbur-state.on { background: var(--ok); color: var(--ok-ink); }
-.wpf-cbur .wpf-cbur-state.pro { background: var(--info); color: var(--info-ink); }
-.wpf-cbur .wpf-cbur-mute, .wpf-cbur .wpf-cbur-sub { color: var(--muted); }
-.wpf-cbur .wpf-cbur-sub { display: block; font-size: 12px; }
-.wpf-cbur .wpf-cbur-empty { padding: 26px 22px; color: var(--muted); }
-.wpf-cbur .wpf-cbur-empty h2 { color: var(--ink); font-size: 16px; margin: 0 0 6px; }
-.wpf-cbur code { background: var(--paper); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+/* Labels and help */
+.wpf-cbur .wpf-cbur-state { display: inline-block; padding: 0 8px; border-radius: 10px; background: #f0f0f1; color: #50575e; font-size: 12px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.wpf-cbur .wpf-cbur-state.on { background: #edfaef; color: #005c12; }
+.wpf-cbur .wpf-cbur-state.bad { background: #fcf0f1; color: #8a2424; }
+.wpf-cbur .wpf-cbur-mute, .wpf-cbur .help { color: var(--cbur-muted); }
+.wpf-cbur .help { font-size: 13px; font-weight: 400; }
 
 /* Fields */
-.wpf-cbur input[type=number], .wpf-cbur input[type=text], .wpf-cbur input[type=url], .wpf-cbur input[type=email], .wpf-cbur input[type=datetime-local], .wpf-cbur select { border: 1px solid var(--line); border-radius: 12px; min-height: 40px; line-height: 1.4; padding: 4px 12px; background-color: #fff; color: var(--ink); max-width: 100%; }
-.wpf-cbur select:not([multiple]) { padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235E5A4C' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; -webkit-appearance: none; appearance: none; }
-.wpf-cbur input[disabled] { background: var(--paper); color: var(--muted); }
-.wpf-cbur .wpf-cbur-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0; }
-.wpf-cbur .wpf-cbur-pair label, .wpf-cbur .wpf-cbur-field, .wpf-cbur .wpf-cbur-ai-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-width: 0; }
-.wpf-cbur .wpf-cbur-field { margin: 8px 0; }
-.wpf-cbur .wpf-cbur-pair input, .wpf-cbur .wpf-cbur-field input, .wpf-cbur .wpf-cbur-field select { width: 100%; }
-.wpf-cbur .wpf-cbur-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
-.wpf-cbur .wpf-cbur-check { display: inline-flex; align-items: center; gap: 6px; margin: 6px 16px 6px 0; }
-.wpf-cbur .wpf-cbur-days { border: 0; padding: 0; margin: 6px 0; }
-.wpf-cbur .wpf-cbur-days legend { font-weight: 600; padding: 0; margin-bottom: 2px; }
-.wpf-cbur .select2-container { width: 100% !important; max-width: 100%; }
-.wpf-cbur .select2-container .select2-selection--multiple, .wpf-cbur .select2-container .select2-selection--single { border: 1px solid var(--line); border-radius: 12px; min-height: 40px; }
+.wpf-cbur input[type="text"], .wpf-cbur input[type="search"], .wpf-cbur input[type="date"], .wpf-cbur select { max-width: 100%; }
+.wpf-cbur textarea { width: 100%; min-height: 60px; }
+.wpf-cbur .wpf-cbur-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.wpf-cbur .wpf-cbur-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+.wpf-cbur .wpf-cbur-pair > label, .wpf-cbur .wpf-cbur-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0 0 14px; font-weight: 500; }
+.wpf-cbur .wpf-cbur-pair input, .wpf-cbur .wpf-cbur-pair select, .wpf-cbur .wpf-cbur-field input, .wpf-cbur .wpf-cbur-field select { width: 100%; max-width: none; margin: 0; }
+.wpf-cbur .wpf-cbur-card-body > .wpf-cbur-field:last-child { margin-bottom: 0; }
+.wpf-cbur .select2-container { width: 100% !important; min-width: 0; max-width: 100%; }
+.wpf-cbur .wpf-cbur-check { display: inline-flex; align-items: center; gap: 4px; margin: 4px 12px 4px 0; }
+.wpf-cbur .wpf-cbur-check input { margin: 0; }
+.wpf-cbur .wpf-cbur-filter { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--cbur-line); }
+.wpf-cbur .wpf-cbur-filter input[type="search"] { flex: 0 1 260px; min-width: 0; }
+.wpf-cbur .wpf-cbur-ai-form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.wpf-cbur .button.wpf-cbur-ai { display: inline-flex; align-items: center; gap: 6px; }
+.wpf-cbur .wpf-cbur-spark { flex: none; }
+.wpf-cbur .wpf-cbur-sub-inline { color: var(--cbur-muted); font-size: 12px; font-weight: 400; }
 
-/* Rows and switches */
-.wpf-cbur .wpf-cbur-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
-.wpf-cbur .wpf-cbur-row .wpf-cbur-label { min-width: 0; font-weight: 600; }
-.wpf-cbur .wpf-cbur-row .wpf-cbur-label span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
-.wpf-cbur .wpf-cbur-row .wpf-cbur-control { display: flex; align-items: center; gap: 8px; flex: none; }
-.wpf-cbur .wpf-cbur-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; flex: none; position: relative; }
-.wpf-cbur .wpf-cbur-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.wpf-cbur .wpf-cbur-switch .track { width: 40px; height: 24px; border-radius: 999px; background: #D9D3C2; position: relative; transition: background .15s; flex: none; }
-.wpf-cbur .wpf-cbur-switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(23, 21, 9, .2); transition: left .15s; }
-.wpf-cbur .wpf-cbur-switch input:checked + .track { background: var(--blue); }
-.wpf-cbur .wpf-cbur-switch input:checked + .track::after { left: 19px; }
-.wpf-cbur .wpf-cbur-switch input:focus-visible + .track { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
-.wpf-cbur .wpf-cbur-switch .state { min-width: 26px; color: var(--muted); font-size: 12px; }
+/* Rows and switches. A switch is a normal checkbox. */
+.wpf-cbur .wpf-cbur-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wpf-cbur .wpf-cbur-card > .wpf-cbur-row { padding: 14px 24px; }
+.wpf-cbur .wpf-cbur-card > .wpf-cbur-row + .wpf-cbur-row { border-top: 1px solid #f0f0f0; }
+.wpf-cbur .wpf-cbur-card-body .wpf-cbur-row { margin: 0 0 14px; }
+.wpf-cbur .wpf-cbur-label { min-width: 0; font-weight: 500; }
+.wpf-cbur .wpf-cbur-label span { display: block; margin-top: 2px; color: var(--cbur-muted); font-weight: 400; }
+.wpf-cbur .wpf-cbur-control { flex: none; }
+.wpf-cbur input[type="checkbox"].wpf-cbur-switch { position: relative; width: 36px; min-width: 36px; height: 20px; margin: 4px 0; border: 1px solid #757575; border-radius: 10px; background: #fff; box-shadow: none; transition: background-color .15s, border-color .15s; }
+.wpf-cbur input[type="checkbox"].wpf-cbur-switch::before { content: ""; position: absolute; top: 3px; left: 3px; float: none; width: 12px; height: 12px; margin: 0; border-radius: 50%; background: #757575; transition: transform .15s; }
+.wpf-cbur input[type="checkbox"].wpf-cbur-switch:checked { border-color: var(--cbur-accent); background: var(--cbur-accent); }
+.wpf-cbur input[type="checkbox"].wpf-cbur-switch:checked::before { background: #fff; transform: translateX(16px); }
+.wpf-cbur input[type="checkbox"].wpf-cbur-switch:focus-visible { outline: 2px solid var(--cbur-accent); outline-offset: 2px; }
+.rtl .wpf-cbur input[type="checkbox"].wpf-cbur-switch::before { right: 3px; left: auto; }
+.rtl .wpf-cbur input[type="checkbox"].wpf-cbur-switch:checked::before { transform: translateX(-16px); }
 
 /* Tables */
 .wpf-cbur .wpf-cbur-table-wrap { overflow-x: auto; }
 .wpf-cbur .wpf-cbur-table { width: 100%; border-collapse: collapse; }
-.wpf-cbur .wpf-cbur-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.wpf-cbur .wpf-cbur-table thead th { text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
-.wpf-cbur .wpf-cbur-table tbody th { color: var(--ink); font-size: 14px; }
-.wpf-cbur .wpf-cbur-table td { padding: 8px 12px; border-bottom: 1px solid var(--soft); vertical-align: middle; }
-.wpf-cbur .wpf-cbur-table tr:last-child td, .wpf-cbur .wpf-cbur-table tr:last-child th { border-bottom: 0; }
-.wpf-cbur .wpf-cbur-table th:first-child, .wpf-cbur .wpf-cbur-table td:first-child { padding-left: 22px; }
-.wpf-cbur .wpf-cbur-table th:last-child, .wpf-cbur .wpf-cbur-table td:last-child { padding-right: 22px; }
-.wpf-cbur .wpf-cbur-table input[type=text] { width: 100%; min-width: 160px; }
-.wpf-cbur .wpf-cbur-m { display: none; }
-.wpf-cbur .wpf-cbur-pages { display: flex; gap: 6px; padding: 12px 22px 18px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-pages a, .wpf-cbur .wpf-cbur-pages span { display: inline-flex; min-width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none; color: var(--ink); }
-.wpf-cbur .wpf-cbur-pages span { background: var(--ink); color: #fff; }
-
-/* AI */
-.wpf-cbur .wpf-cbur-pill a { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 13px; }
-.wpf-cbur .wpf-cbur-spark { color: var(--blue-ink); flex: none; }
-.wpf-cbur .wpf-cbur-sub-inline { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 4px; }
-.wpf-cbur .wpf-cbur-ai-form { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.wpf-cbur .wpf-cbur-ai-form label { flex: 1 1 220px; }
-
-/* Preview */
-.wpf-cbur .wpf-cbur-preview-form { padding: 18px 22px; }
-.wpf-cbur .wpf-cbur-preview-form .wpf-cbur-actions { margin: 10px 0 0; }
-.wpf-cbur .wpf-cbur-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px 22px; }
-.wpf-cbur .wpf-cbur-tile { background: var(--paper); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; }
-
-/* Locked Pro */
-.wpf-cbur .wpf-cbur-pro-note { color: var(--info-ink) !important; font-weight: 600; }
-.wpf-cbur .wpf-cbur-locked .wpf-cbur-fields { opacity: .75; }
-.wpf-cbur .wpf-cbur-list { margin: 0; padding: 6px 22px 18px 42px; list-style: disc; }
-.wpf-cbur .wpf-cbur-list li { margin: 0 0 6px; }
-
-@media (max-width: 900px) {
-	.wpf-cbur .wpf-cbur-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-	.wpf-cbur { margin-right: 10px; }
-	.wpf-cbur .wpf-cbur-pair, .wpf-cbur .wpf-cbur-fields, .wpf-cbur .wpf-cbur-tiles { grid-template-columns: minmax(0, 1fr); }
-	.wpf-cbur .wpf-cbur-card-head, .wpf-cbur .wpf-cbur-card-body, .wpf-cbur details > summary, .wpf-cbur .wpf-cbur-card > .wpf-cbur-row, .wpf-cbur .wpf-cbur-preview-form, .wpf-cbur .wpf-cbur-tiles { padding-left: 16px; padding-right: 16px; }
-	.wpf-cbur .wpf-cbur-table th:first-child, .wpf-cbur .wpf-cbur-table td:first-child { padding-left: 16px; }
-	.wpf-cbur .wpf-cbur-head h1 { font-size: 20px; }
-	.wpf-cbur .wpf-cbur-row { align-items: flex-start; }
-}
-
-
-/* Coupons against roles */
-.wpf-cbur .wpf-cbur-card > form.wpf-cbur-filter { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 6px 22px 14px; }
-.wpf-cbur .wpf-cbur-filter input[type=search] { border: 1px solid var(--line); border-radius: 12px; min-height: 40px; padding: 4px 12px; flex: 0 1 260px; min-width: 0; }
-.wpf-cbur .wpf-cbur-matrix tbody th { min-width: 170px; }
+.wpf-cbur .wpf-cbur-table th, .wpf-cbur .wpf-cbur-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; text-align: start; vertical-align: middle; }
+.wpf-cbur .wpf-cbur-table thead th { border-bottom-color: var(--cbur-line); font-weight: 500; white-space: nowrap; }
+.wpf-cbur .wpf-cbur-table tbody th { font-weight: 600; }
+.wpf-cbur .wpf-cbur-table tbody tr:last-child > * { border-bottom: 0; }
+.wpf-cbur .wpf-cbur-table th:first-child { padding-inline-start: 24px; }
+.wpf-cbur .wpf-cbur-table th:last-child, .wpf-cbur .wpf-cbur-table td:last-child { padding-inline-end: 24px; }
+.wpf-cbur .wpf-cbur-matrix tbody th { min-width: 150px; }
 .wpf-cbur .wpf-cbur-matrix td { white-space: nowrap; }
 .wpf-cbur .wpf-cbur-matrix td.own { font-weight: 700; }
-.wpf-cbur .wpf-cbur-state.bad { background: var(--bad); color: var(--bad-ink); }
-.wpf-cbur textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; color: var(--ink); min-height: 76px; }
-.wpf-cbur textarea[disabled], .wpf-cbur select[disabled] { background-color: var(--paper); color: var(--muted); }
-.wpf-cbur .wpf-cbur-result { padding: 4px 22px 18px; }
-.wpf-cbur .wpf-cbur-result .big { font-size: 28px; font-weight: 700; margin: 6px 0; }
-.wpf-cbur .wpf-cbur-field .help, .wpf-cbur .help { font-weight: 400; color: var(--muted); font-size: 13px; }
-.wpf-cbur .wpf-cbur-tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.wpf-cbur .wpf-cbur-tile strong { font-size: 22px; }
-.wpf-cbur .wpf-cbur-ai-form textarea { flex: 1 1 100%; }
-@media (max-width: 600px) {
-	.wpf-cbur .wpf-cbur-card > form.wpf-cbur-filter, .wpf-cbur .wpf-cbur-result { padding-left: 16px; padding-right: 16px; }
-	.wpf-cbur .wpf-cbur-tiles.three { grid-template-columns: minmax(0, 1fr); }
+.wpf-cbur .wpf-cbur-table-note { margin: 0; padding: 12px 24px; border-top: 1px solid var(--cbur-line); }
+.wpf-cbur .wpf-cbur-pages { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px 14px; }
+.wpf-cbur .wpf-cbur-pages a, .wpf-cbur .wpf-cbur-pages span { min-width: 30px; padding: 0 8px; border: 1px solid var(--cbur-line); border-radius: 3px; line-height: 28px; text-align: center; text-decoration: none; }
+.wpf-cbur .wpf-cbur-pages span { border-color: var(--cbur-accent); font-weight: 600; }
+
+/* Options that are only in Pro */
+.wpf-cbur .wpf-cbur-pro-badge { display: inline-block; margin-inline-start: 6px; padding: 0 8px; border-radius: 10px; background: var(--cbur-accent); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-decoration: none; vertical-align: 1px; }
+.wpf-cbur .wpf-cbur-card.is-pro { border-color: var(--cbur-accent); }
+.wpf-cbur .is-pro .wpf-cbur-card-head { border-radius: 7px 7px 0 0; background: #f0f6fc; background: color-mix(in srgb, var(--cbur-accent) 7%, #fff); }
+.wpf-cbur .wpf-cbur-layout.has-pro-box { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.wpf-cbur .wpf-cbur-pro-box { position: sticky; top: 52px; padding: 20px 24px 24px; border-top: 4px solid var(--cbur-accent); }
+.wpf-cbur .wpf-cbur-pro-box h2 { margin: 0 0 12px; font-size: 16px; }
+.wpf-cbur .wpf-cbur-pro-box ul { margin: 0 0 16px; }
+.wpf-cbur .wpf-cbur-pro-box li { position: relative; margin: 0 0 10px; padding-inline-start: 24px; line-height: 1.45; }
+.wpf-cbur .wpf-cbur-pro-box li::before { content: "\f147"; position: absolute; top: 0; inset-inline-start: 0; color: var(--cbur-accent); font: 20px/1 dashicons; }
+
+@media screen and (max-width: 1200px) {
+	/* The box sits between the page title and the settings. */
+	.wpf-cbur .wpf-cbur-layout.has-pro-box { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+	.wpf-cbur .has-pro-box > main { display: contents; }
+	.wpf-cbur .has-pro-box > main > .wpf-cbur-banner:first-child { order: -3; }
+	.wpf-cbur .has-pro-box > main > .wpf-cbur-head { order: -2; }
+	.wpf-cbur .wpf-cbur-pro-box { position: static; order: -1; }
+	.wpf-cbur .wpf-cbur-pro-box ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+	.wpf-cbur .wpf-cbur-pro-box .button { align-self: flex-start; }
+}
+@media screen and (max-width: 900px) {
+	.wpf-cbur .wpf-cbur-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 782px) {
+	.wpf-cbur-header { margin-inline-start: -10px; padding: 12px 10px 0; }
+	.wpf-cbur-header__top { flex-wrap: wrap; }
+	.wpf-cbur-header__links { box-sizing: border-box; flex-basis: 100%; padding-inline-start: 54px; }
+	.wpf-cbur-header__tabs { flex-wrap: nowrap; overflow: auto hidden; }
+	.wpf-cbur-header__tabs a { margin-bottom: 0; }
+	.wpf-cbur .wpf-cbur-card-head, .wpf-cbur .wpf-cbur-card-body, .wpf-cbur .wpf-cbur-preview-form, .wpf-cbur .wpf-cbur-result, .wpf-cbur .wpf-cbur-filter, .wpf-cbur details > summary, .wpf-cbur .wpf-cbur-card > .wpf-cbur-row, .wpf-cbur .wpf-cbur-table-note { padding-right: 16px; padding-left: 16px; }
+	.wpf-cbur .wpf-cbur-row-actions { margin-right: -16px; margin-left: -16px; padding-right: 16px; padding-left: 16px; }
+	.wpf-cbur .wpf-cbur-table th:first-child { padding-inline-start: 16px; }
+	.wpf-cbur .wpf-cbur-pro-box ul { display: block; }
+	.wpf-cbur .wpf-cbur-card > .wpf-cbur-row:has(select) { display: block; }
+	.wpf-cbur .wpf-cbur-control > select { width: 100%; max-width: none; margin-top: 8px; }
+}
+@media screen and (max-width: 600px) {
+	.wpf-cbur .wpf-cbur-pair, .wpf-cbur .wpf-cbur-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Coupon edit screen (WooCommerce's own look) */
@@ -199,19 +168,14 @@ body.wpf-cbur-screen #wpbody-content { background: #F7F4EA; }
 .woocommerce_options_panel .cbur-roles input[type=text], .woocommerce_options_panel .cbur-roles input[type=number], .woocommerce_options_panel .cbur-roles input[type=date] { float: none; width: 110px; min-height: 30px; }
 .woocommerce_options_panel .cbur-roles input[type=date] { width: 136px; }
 .woocommerce_options_panel .cbur-field .select2-container { min-width: 50%; }
-.cbur-roles .cbur-note, .cbur-ai-note { background: #FFF1C7; color: #7A5200; border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.cbur-roles .cbur-note { margin: 6px 0; padding: 8px 12px; border-left: 4px solid #dba617; background: #fcf9e8; }
 @media (max-width: 600px) { .cbur-roles .cbur-row .cbur-role { flex-basis: 100%; } }
 
-/* One field per role: the row name is enough. */
 /* Pro limits fold away until they are used. */
 .cbur-roles .cbur-limits { flex: 1 1 260px; }
-.cbur-roles .cbur-limits summary { cursor: pointer; color: #0B4F86; padding: 4px 0; width: max-content; }
+.cbur-roles .cbur-limits summary { cursor: pointer; color: var(--wp-admin-theme-color, #2271b1); padding: 4px 0; width: max-content; }
 .cbur-roles .cbur-limits label { display: inline-block; margin: 0 12px 6px 0; }
+/* One field per role: the row name is enough. */
 .cbur-roles .cbur-row > label:only-of-type > span { display: none; }
-
-@media (max-width: 600px) {
-	.wpf-cbur .wpf-cbur-row:has(.wpf-cbur-control > select) { display: block; }
-	.wpf-cbur .wpf-cbur-row .wpf-cbur-control > select { width: 100%; max-width: none; margin-top: 8px; }
-}
 
 .cbur-roles .cbur-row:has(details[open]) { align-items: flex-start; }

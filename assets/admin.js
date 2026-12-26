@@ -1,12 +1,6 @@
-/* Coupon by User Role admin: switch text and confirm steps. Everything works without it too. */
+/* Coupon by User Role admin: confirm steps and the Test screen. Everything works without it too. */
 (function ($) {
 	'use strict';
-
-	// Switch state text follows the checkbox.
-	$(document).on('change', '.wpf-cbur-switch input', function () {
-		var $s = $(this).closest('.wpf-cbur-switch').find('.state');
-		$s.text(this.checked ? ($s.data('on') || 'On') : ($s.data('off') || 'Off'));
-	});
 
 	// Confirm before deleting.
 	$(document).on('click', '[data-confirm]', function (ev) {
@@ -18,4 +12,10 @@
 		$('.wpf-cbur-one-customer').prop('hidden', this.value !== 'user');
 	});
 	$(function () { $('#cbur-visitor').trigger('change'); });
+
+	// On a phone the tabs are one line to swipe: show the open one.
+	$(function () {
+		var tabs = document.querySelector('.wpf-cbur-header__tabs'), on = tabs && tabs.querySelector('.current');
+		if (on) { tabs.scrollLeft += on.getBoundingClientRect().left - tabs.getBoundingClientRect().left - 20; }
+	});
 })(jQuery);

@@ -74,26 +74,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 			$tab = sanitize_key( self::get( 'tab', 'coupons' ) );
 			$tab = ( isset( $this->tabs()[ $tab ] ) ? $tab : 'coupons' );
 
-			echo '<div class="wrap wpf-cbur"><header class="wpf-cbur-top"><div class="wpf-cbur-brand">';
-			echo '<img class="brand-mark" src="' . esc_url( alg_wc_coupon_by_user_role()->plugin_url() . '/assets/icon.svg' ) . '" width="32" height="32" alt="">';
-			echo '<div><strong>' . esc_html__( 'Coupons by User Role', 'coupon-by-user-role-for-woocommerce' ) . '</strong><span>' .
-				esc_html( Alg_WC_CBUR_Admin::is_free() ? __( 'for WooCommerce', 'coupon-by-user-role-for-woocommerce' ) : __( 'Pro', 'coupon-by-user-role-for-woocommerce' ) ) . '</span></div></div>';
-			echo '<div class="wpf-cbur-top-right">' . Alg_WC_CBUR_AI::pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pill().
-			if ( Alg_WC_CBUR_Admin::is_free() ) {
-				echo '<a class="wpf-cbur-btn secondary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'coupon-by-user-role-for-woocommerce' ) . '</a>';
-			}
-			echo '</div></header>';
-			echo '<nav class="wpf-cbur-tabs" aria-label="' . esc_attr__( 'Coupons by User Role sections', 'coupon-by-user-role-for-woocommerce' ) . '">';
-			foreach ( $this->tabs() as $key => $label ) {
-				printf(
-					'<a href="%s" class="%s"%s>%s</a>',
-					esc_url( Alg_WC_CBUR_Admin::url( array( 'tab' => $key ) ) ),
-					esc_attr( $key === $tab ? 'on' : '' ),
-					( $key === $tab ? ' aria-current="page"' : '' ),
-					esc_html( $label )
-				);
-			}
-			echo '</nav><hr class="wp-header-end">';
+			$this->header( $tab );
+			echo '<div class="wrap wpf-cbur"><hr class="wp-header-end">';
 			$flash = Alg_WC_CBUR_Admin::take_flash();
 			if ( $flash ) {
 				self::banner( $flash['type'], esc_html( $flash['text'] ) );
@@ -101,7 +83,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 			if ( ! wc_coupons_enabled() ) {
 				self::banner( 'warn', esc_html__( 'Coupons are switched off in WooCommerce > Settings > General, so no coupon or discount on this screen works in your shop.', 'coupon-by-user-role-for-woocommerce' ) );
 			}
-			echo '<main>';
+			$free = Alg_WC_CBUR_Admin::is_free();
+			echo '<div class="wpf-cbur-layout' . ( $free ? ' has-pro-box' : '' ) . '"><main>';
 			if ( has_action( 'alg_wc_cbur_tab_' . $tab ) ) {
 				/**
 				 * Render a tab.
@@ -113,7 +96,40 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				$method = 'view_' . $tab;
 				$this->$method();
 			}
-			echo '</main></div>';
+			echo '</main>';
+			if ( $free ) {
+				self::pro_box();
+			}
+			echo '</div></div>';
+		}
+
+		/**
+		 * White bar at the top of the page: logo, name, version, links and tabs.
+		 *
+		 * @version x.x.x
+		 * @since   x.x.x
+		 *
+		 * @param string $tab Open tab.
+		 */
+		protected function header( $tab ) {
+			$name = ( Alg_WC_CBUR_Admin::is_free() ? __( 'Coupons by User Role', 'coupon-by-user-role-for-woocommerce' ) : __( 'Coupons by User Role Pro', 'coupon-by-user-role-for-woocommerce' ) );
+			echo '<div class="wpf-cbur-header"><div class="wpf-cbur-header__top">';
+			echo '<img src="' . esc_url( alg_wc_coupon_by_user_role()->plugin_url() . '/assets/icon.svg' ) . '" width="40" height="40" alt="">';
+			/* translators: %s: version number. */
+			echo '<div class="wpf-cbur-header__name"><a href="' . esc_url( Alg_WC_CBUR_Admin::url() ) . '">' . esc_html( $name ) . '</a><span>' . esc_html( sprintf( __( 'Version %s', 'coupon-by-user-role-for-woocommerce' ), ALG_WC_COUPON_BY_USER_ROLE_VERSION ) ) . '</span></div>';
+			echo '<div class="wpf-cbur-header__links">' . Alg_WC_CBUR_AI::pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pill().
+			echo '<a target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::DOCS_URL ) . '">' . esc_html__( 'Documentation', 'coupon-by-user-role-for-woocommerce' ) . '</a>';
+			echo '<a target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::SUPPORT_URL ) . '">' . esc_html__( 'Support', 'coupon-by-user-role-for-woocommerce' ) . '</a></div></div>';
+			echo '<nav class="wpf-cbur-header__tabs" aria-label="' . esc_attr__( 'Coupons by User Role sections', 'coupon-by-user-role-for-woocommerce' ) . '">';
+			foreach ( $this->tabs() as $key => $label ) {
+				printf(
+					'<a href="%s"%s>%s</a>',
+					esc_url( Alg_WC_CBUR_Admin::url( array( 'tab' => $key ) ) ),
+					( $key === $tab ? ' class="current" aria-current="page"' : '' ),
+					esc_html( $label )
+				);
+			}
+			echo '</nav></div>';
 		}
 
 		/**
@@ -126,7 +142,12 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		 * @param string $html HTML.
 		 */
 		public static function banner( $type, $html ) {
-			echo '<div class="wpf-cbur-banner ' . esc_attr( $type ) . '" role="' . ( 'bad' === $type ? 'alert' : 'status' ) . '">' . wp_kses_post( $html ) . '</div>';
+			$notices = array(
+				'ok'   => 'success',
+				'warn' => 'warning',
+				'bad'  => 'error',
+			);
+			echo '<div class="notice notice-' . esc_attr( $notices[ $type ] ?? 'info' ) . ' inline wpf-cbur-banner" role="' . ( 'bad' === $type ? 'alert' : 'status' ) . '"><p>' . wp_kses_post( $html ) . '</p></div>';
 		}
 
 		/**
@@ -188,9 +209,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		 * @param array  $attrs Extra attributes.
 		 */
 		public static function toggle( $name, $on, $label, $attrs = array() ) {
-			$on_text  = __( 'On', 'coupon-by-user-role-for-woocommerce' );
-			$off_text = __( 'Off', 'coupon-by-user-role-for-woocommerce' );
-			echo '<label class="wpf-cbur-switch"><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( $on, true, false ) . self::attrs( $attrs ) . ' aria-label="' . esc_attr( $label ) . '"><span class="track"></span><span class="state" data-on="' . esc_attr( $on_text ) . '" data-off="' . esc_attr( $off_text ) . '">' . esc_html( $on ? $on_text : $off_text ) . '</span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+			echo '<input type="checkbox" class="wpf-cbur-switch" name="' . esc_attr( $name ) . '" value="1"' . checked( $on, true, false ) . self::attrs( $attrs ) . ' aria-label="' . esc_attr( $label ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 		}
 
 		/**
@@ -226,23 +245,41 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 		 * @param array  $attrs Extra attributes.
 		 */
 		public static function save_bar( $label, $attrs = array() ) {
-			echo '<div class="wpf-cbur-actions"><button type="submit" class="wpf-cbur-btn primary"' . self::attrs( $attrs ) . '>' . esc_html( $label ) . '</button></div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+			echo '<div class="wpf-cbur-actions wpf-cbur-save"><button type="submit" class="button button-primary"' . self::attrs( $attrs ) . '>' . esc_html( $label ) . '</button></div></form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 		}
 
 		/**
-		 * "You will need Pro" note.
+		 * Head of a card that is only in Pro: badge and "Unlock with Pro" button.
 		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
+		 * @version x.x.x
+		 * @since   x.x.x
+		 *
+		 * @param string $title Title.
 		 */
-		public static function pro_note() {
-			echo '<p class="wpf-cbur-pro-note">' . wp_kses_post(
-				sprintf(
-					/* translators: %s: plugin name with a link. */
-					__( 'You will need %s to use this.', 'coupon-by-user-role-for-woocommerce' ),
-					'<a target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::PRO_URL ) . '">Coupons by User Role Pro</a>'
-				)
-			) . '</p>';
+		public static function pro_head( $title ) {
+			echo '<div class="wpf-cbur-card-head"><div><h2>' . esc_html( $title ) . ' <a class="wpf-cbur-pro-badge" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::PRO_URL ) . '">' . esc_html__( 'Pro', 'coupon-by-user-role-for-woocommerce' ) . '</a></h2></div>';
+			echo '<a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::PRO_URL ) . '">' . esc_html__( 'Unlock with Pro', 'coupon-by-user-role-for-woocommerce' ) . '</a></div>';
+		}
+
+		/**
+		 * "Do more with Pro" box of the free plugin.
+		 *
+		 * @version x.x.x
+		 * @since   x.x.x
+		 */
+		public static function pro_box() {
+			echo '<aside class="wpf-cbur-card wpf-cbur-pro-box"><h2>' . esc_html__( 'Do more with Pro', 'coupon-by-user-role-for-woocommerce' ) . '</h2><ul>';
+			foreach ( array(
+				__( 'Automatic discounts for a role, without a code', 'coupon-by-user-role-for-woocommerce' ),
+				__( 'Coupons that apply by themselves for the roles you choose', 'coupon-by-user-role-for-woocommerce' ),
+				__( 'Minimum spend, first day and last day for each role', 'coupon-by-user-role-for-woocommerce' ),
+				__( 'A limit of uses per customer for each role', 'coupon-by-user-role-for-woocommerce' ),
+				__( 'Allow or refuse named customers, with their own amount', 'coupon-by-user-role-for-woocommerce' ),
+				__( 'Report by coupon and role, and copy, export and import of role rules', 'coupon-by-user-role-for-woocommerce' ),
+			) as $line ) {
+				echo '<li>' . esc_html( $line ) . '</li>';
+			}
+			echo '</ul><a class="button button-primary" target="_blank" rel="noopener" href="' . esc_url( Alg_WC_CBUR_Admin::PRO_URL ) . '">' . esc_html__( 'Get Pro', 'coupon-by-user-role-for-woocommerce' ) . '</a></aside>';
 		}
 
 		/*
@@ -288,11 +325,11 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 			$query = new WP_Query( $args );
 
 			echo '<section class="wpf-cbur-card"><div class="wpf-cbur-card-head"><div><h2>' . esc_html__( 'All coupons', 'coupon-by-user-role-for-woocommerce' ) . '</h2></div>';
-			echo '<a class="wpf-cbur-btn secondary" href="' . esc_url( admin_url( 'post-new.php?post_type=shop_coupon' ) ) . '">' . esc_html__( 'Add coupon', 'coupon-by-user-role-for-woocommerce' ) . '</a></div>';
+			echo '<a class="button" href="' . esc_url( admin_url( 'post-new.php?post_type=shop_coupon' ) ) . '">' . esc_html__( 'Add coupon', 'coupon-by-user-role-for-woocommerce' ) . '</a></div>';
 			echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="wpf-cbur-filter"><input type="hidden" name="page" value="' . esc_attr( Alg_WC_CBUR_Admin::PAGE ) . '">';
 			echo '<input type="search" name="s" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Coupon code', 'coupon-by-user-role-for-woocommerce' ) . '" aria-label="' . esc_attr__( 'Search coupons', 'coupon-by-user-role-for-woocommerce' ) . '">';
 			echo '<label class="wpf-cbur-check"><input type="checkbox" name="rules" value="1"' . checked( $rules, true, false ) . '> ' . esc_html__( 'Only coupons with role rules', 'coupon-by-user-role-for-woocommerce' ) . '</label>';
-			echo '<button class="wpf-cbur-btn secondary" type="submit">' . esc_html__( 'Show', 'coupon-by-user-role-for-woocommerce' ) . '</button></form>';
+			echo '<button class="button" type="submit">' . esc_html__( 'Show', 'coupon-by-user-role-for-woocommerce' ) . '</button></form>';
 
 			if ( ! $query->posts ) {
 				echo '<div class="wpf-cbur-empty"><h2>' . esc_html( $search || $rules ? __( 'No coupon matches', 'coupon-by-user-role-for-woocommerce' ) : __( 'No coupons yet', 'coupon-by-user-role-for-woocommerce' ) ) . '</h2>' .
@@ -370,7 +407,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				echo '</tr>';
 			}
 			echo '</tbody></table></div>';
-			echo '<p class="wpf-cbur-mute" style="padding:0 22px 12px">' . esc_html__( 'Bold: the role has its own amount. Roles without any rule are not shown; they get the normal amount.', 'coupon-by-user-role-for-woocommerce' ) . '</p>';
+			echo '<p class="wpf-cbur-mute wpf-cbur-table-note">' . esc_html__( 'Bold: the role has its own amount. Roles without any rule are not shown; they get the normal amount.', 'coupon-by-user-role-for-woocommerce' ) . '</p>';
 		}
 
 		/**
@@ -389,7 +426,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 			if ( ! $count ) {
 				return;
 			}
-			echo '<div class="wpf-cbur-banner warn" role="status"><p>' . esc_html(
+			echo '<div class="notice notice-warning inline wpf-cbur-banner" role="status"><p>' . esc_html(
 				sprintf(
 					/* translators: %s: number of coupons. */
 					_n( '%s coupon has saved role amounts or blocked roles that were switched off before this update, so they still change nothing in your shop.', '%s coupons have saved role amounts or blocked roles that were switched off before this update, so they still change nothing in your shop.', $count, 'coupon-by-user-role-for-woocommerce' ),
@@ -397,8 +434,8 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				)
 			) . '</p>';
 			self::form_open( 'switched_off', 'wpf-cbur-inline' );
-			echo '<button class="wpf-cbur-btn primary" name="turn_on" value="1">' . esc_html__( 'Turn them on', 'coupon-by-user-role-for-woocommerce' ) . '</button>';
-			echo '<button class="wpf-cbur-btn secondary" name="keep_off" value="1">' . esc_html__( 'Keep them off', 'coupon-by-user-role-for-woocommerce' ) . '</button></form></div>';
+			echo '<button class="button button-primary" name="turn_on" value="1">' . esc_html__( 'Turn them on', 'coupon-by-user-role-for-woocommerce' ) . '</button>';
+			echo '<button class="button" name="keep_off" value="1">' . esc_html__( 'Keep them off', 'coupon-by-user-role-for-woocommerce' ) . '</button></form></div>';
 		}
 
 		/*
@@ -557,7 +594,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 			 * @since 3.0.0
 			 */
 			do_action( 'alg_wc_cbur_test_fields' );
-			echo '<div class="wpf-cbur-actions"><button class="wpf-cbur-btn primary" type="submit">' . esc_html__( 'Test', 'coupon-by-user-role-for-woocommerce' ) . '</button></div></form></section>';
+			echo '<div class="wpf-cbur-actions"><button class="button button-primary" type="submit">' . esc_html__( 'Test', 'coupon-by-user-role-for-woocommerce' ) . '</button></div></form></section>';
 
 			if ( '' === $code ) {
 				return;
@@ -615,9 +652,9 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				__( 'Automatic discounts', 'coupon-by-user-role-for-woocommerce' ),
 				__( 'Give a role a discount without a coupon code. It shows as its own line in the cart.', 'coupon-by-user-role-for-woocommerce' )
 			);
-			echo '<section class="wpf-cbur-card wpf-cbur-locked"><div class="wpf-cbur-card-head"><div><h2>' . esc_html__( 'New automatic discount', 'coupon-by-user-role-for-woocommerce' ) . '</h2>';
-			self::pro_note();
-			echo '</div></div><div class="wpf-cbur-card-body"><div class="wpf-cbur-pair">';
+			echo '<section class="wpf-cbur-card is-pro">';
+			self::pro_head( __( 'New automatic discount', 'coupon-by-user-role-for-woocommerce' ) );
+			echo '<div class="wpf-cbur-card-body"><div class="wpf-cbur-pair">';
 			echo '<label><span>' . esc_html__( 'Name in the cart', 'coupon-by-user-role-for-woocommerce' ) . '</span><input type="text"' . self::attrs( $pro ) . ' placeholder="' . esc_attr__( 'Wholesale discount', 'coupon-by-user-role-for-woocommerce' ) . '"></label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 			echo '<label><span>' . esc_html__( 'Percent off', 'coupon-by-user-role-for-woocommerce' ) . '</span><input type="text"' . self::attrs( $pro ) . ' placeholder="15"></label></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 			self::roles_field( 'cbur_pro_roles', __( 'For these roles', 'coupon-by-user-role-for-woocommerce' ), array(), __( 'Also by category, product, minimum spend and dates.', 'coupon-by-user-role-for-woocommerce' ), $pro );
@@ -635,9 +672,9 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				__( 'Coupon use by role', 'coupon-by-user-role-for-woocommerce' ),
 				__( 'Orders, discount and sales for each coupon and role.', 'coupon-by-user-role-for-woocommerce' )
 			);
-			echo '<section class="wpf-cbur-card wpf-cbur-locked"><div class="wpf-cbur-card-head"><div><h2>' . esc_html__( 'Choose a period', 'coupon-by-user-role-for-woocommerce' ) . '</h2>';
-			self::pro_note();
-			echo '</div></div><div class="wpf-cbur-card-body"><select aria-label="' . esc_attr__( 'Period', 'coupon-by-user-role-for-woocommerce' ) . '"' . self::attrs( Alg_WC_CBUR_Admin::pro_attributes() ) . '><option>' . esc_html__( 'Last 30 days', 'coupon-by-user-role-for-woocommerce' ) . '</option></select></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+			echo '<section class="wpf-cbur-card is-pro">';
+			self::pro_head( __( 'Choose a period', 'coupon-by-user-role-for-woocommerce' ) );
+			echo '<div class="wpf-cbur-card-body"><select aria-label="' . esc_attr__( 'Period', 'coupon-by-user-role-for-woocommerce' ) . '"' . self::attrs( Alg_WC_CBUR_Admin::pro_attributes() ) . '><option>' . esc_html__( 'Last 30 days', 'coupon-by-user-role-for-woocommerce' ) . '</option></select></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 		}
 
 		/*
@@ -677,14 +714,14 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				 */
 				do_action( 'alg_wc_cbur_settings_cards' );
 			} else {
-				echo '<section class="wpf-cbur-card wpf-cbur-locked"><div class="wpf-cbur-card-head"><div><h2>' . esc_html__( 'Copy, export and import role rules', 'coupon-by-user-role-for-woocommerce' ) . '</h2>';
-				self::pro_note();
-				echo '</div><button type="button" class="wpf-cbur-btn secondary"' . self::attrs( Alg_WC_CBUR_Admin::pro_attributes() ) . '>' . esc_html__( 'Export', 'coupon-by-user-role-for-woocommerce' ) . '</button></div><div class="wpf-cbur-card-body"></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+				echo '<section class="wpf-cbur-card is-pro">';
+				self::pro_head( __( 'Copy, export and import role rules', 'coupon-by-user-role-for-woocommerce' ) );
+				echo '<div class="wpf-cbur-card-body"><button type="button" class="button"' . self::attrs( Alg_WC_CBUR_Admin::pro_attributes() ) . '>' . esc_html__( 'Export', 'coupon-by-user-role-for-woocommerce' ) . '</button></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
 			}
 
 			echo '<section class="wpf-cbur-card"><div class="wpf-cbur-card-head"><div><h2>' . esc_html__( 'Reset store rules', 'coupon-by-user-role-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Deletes the roles and the message on the Store rules tab. Amounts and rules on coupons stay.', 'coupon-by-user-role-for-woocommerce' ) . '</p></div></div><div class="wpf-cbur-card-body">';
 			self::form_open( 'reset' );
-			echo '<label class="wpf-cbur-check"><input type="checkbox" name="confirm" value="1"> ' . esc_html__( 'Yes, delete the store rules', 'coupon-by-user-role-for-woocommerce' ) . '</label><button type="submit" class="wpf-cbur-btn danger">' . esc_html__( 'Reset store rules', 'coupon-by-user-role-for-woocommerce' ) . '</button></form></div></section>';
+			echo '<label class="wpf-cbur-check"><input type="checkbox" name="confirm" value="1"> ' . esc_html__( 'Yes, delete the store rules', 'coupon-by-user-role-for-woocommerce' ) . '</label><button type="submit" class="button wpf-cbur-delete">' . esc_html__( 'Reset store rules', 'coupon-by-user-role-for-woocommerce' ) . '</button></form></div></section>';
 		}
 	}
 

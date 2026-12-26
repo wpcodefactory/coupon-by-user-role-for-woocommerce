@@ -36,6 +36,16 @@ if ( ! class_exists( 'Alg_WC_CBUR_Admin' ) ) :
 		const PRO_URL = 'https://wpfactory.com/item/coupon-by-user-role-for-woocommerce/';
 
 		/**
+		 * Documentation.
+		 */
+		const DOCS_URL = 'https://wpfactory.com/docs/coupons-discount-by-user-role/';
+
+		/**
+		 * Support.
+		 */
+		const SUPPORT_URL = 'https://wpfactory.com/contact-us/';
+
+		/**
 		 * Screens.
 		 *
 		 * @var Alg_WC_CBUR_Screens
@@ -54,7 +64,6 @@ if ( ! class_exists( 'Alg_WC_CBUR_Admin' ) ) :
 
 			add_action( 'admin_menu', array( $this, 'menu' ), 20 );
 			add_action( 'admin_init', array( $this, 'redirect_old_screens' ) );
-			add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 			add_action( 'admin_head', array( $this, 'quiet_notices' ), 1 );
 			add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 			add_action( 'admin_notices', array( $this, 'moved_notice' ) );
@@ -143,20 +152,6 @@ if ( ! class_exists( 'Alg_WC_CBUR_Admin' ) ) :
 		 */
 		public function is_screen() {
 			return ( isset( $_GET['page'] ) && self::PAGE === $_GET['page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Screen check only.
-		}
-
-		/**
-		 * Body class.
-		 *
-		 * @version 3.0.0
-		 * @since   3.0.0
-		 *
-		 * @param string $classes Classes.
-		 *
-		 * @return string
-		 */
-		public function body_class( $classes ) {
-			return ( $this->is_screen() ? $classes . ' wpf-cbur-screen' : $classes );
 		}
 
 		/**
