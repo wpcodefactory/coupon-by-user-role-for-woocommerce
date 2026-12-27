@@ -622,6 +622,30 @@ if ( ! class_exists( 'Alg_WC_Coupon_By_User_Role_Core' ) ) :
 		}
 
 		/**
+		 * Whether a coupon's own "Not these roles" refuses a customer. Only the coupon's own exceptions lift it, not the
+		 * exceptions of the store rules.
+		 *
+		 * @version x.x.x
+		 * @since   x.x.x
+		 *
+		 * @param WC_Coupon $coupon   Coupon.
+		 * @param array     $customer Customer.
+		 * @param array     $invalid  Blocked roles after the `alg_wc_cbur_invalid_user_roles` filter.
+		 *
+		 * @return bool
+		 */
+		protected function is_blocked_by_coupon( $coupon, $customer, $invalid ) {
+			return (
+				$this->per_coupon_rules_on() &&
+				$this->has_role(
+					$customer['roles'],
+					array_intersect( $this->add_invalid_user_roles_per_coupon( array(), $coupon ), self::role_list( $invalid ) ),
+					$this->add_invalid_user_roles_per_coupon( array(), $coupon, 'exceptions' )
+				)
+			);
+		}
+
+		/**
 		 * Check the role rules of a coupon for a customer.
 		 *
 		 * @version 3.0.0
@@ -645,7 +669,7 @@ if ( ! class_exists( 'Alg_WC_Coupon_By_User_Role_Core' ) ) :
 				$allowed    = ( $this->per_coupon_rules_on() ? self::role_list( get_post_meta( $coupon->get_id(), '_alg_wc_cbur_allowed_roles', true ) ) : array() );
 				if ( $this->is_disabled_for( $customer ) && ! $this->order_customers->contains( $coupon ) ) { // Staff may still add a coupon to an order.
 					$result['reason'] = 'disabled';
-				} elseif ( $this->has_role( $customer['roles'], $invalid, $exceptions ) ) {
+				} elseif ( $this->has_role( $customer['roles'], $invalid, $exceptions ) || $this->is_blocked_by_coupon( $coupon, $customer, $invalid ) ) {
 					$result['reason'] = 'blocked';
 				} elseif ( $allowed && ! $this->has_role( $customer['roles'], $allowed ) ) {
 					$result['reason'] = 'not_allowed';
