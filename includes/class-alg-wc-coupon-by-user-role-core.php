@@ -625,8 +625,8 @@ if ( ! class_exists( 'Alg_WC_Coupon_By_User_Role_Core' ) ) :
 		 * Whether a coupon's own "Not these roles" refuses a customer. Only the coupon's own exceptions lift it, not the
 		 * exceptions of the store rules.
 		 *
-		 * @version x.x.x
-		 * @since   x.x.x
+		 * @version 3.1.1
+		 * @since   3.1.1
 		 *
 		 * @param WC_Coupon $coupon   Coupon.
 		 * @param array     $customer Customer.

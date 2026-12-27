@@ -4,7 +4,7 @@ Tags: woocommerce coupons, user role, role based discount, wholesale discount, c
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,13 @@ No. Your coupons, amounts and rules are kept. The settings are now at WPFactory 
 5. Store rules for every coupon.
 
 == Changelog ==
+
+= 3.1.1 - 28/12/2026 =
+* Fix - "Not these roles" in a coupon now always counts. Before, an exception in the store rules could cancel it, so some customers who could use such a coupon are now refused.
+* Fix - Pro: A coupon that applies by itself comes back after an "Individual use only" coupon is removed.
+* Fix - Pro: CSV import names a line with a date, minimum spend or number of uses it cannot read. Before, it removed the limit without a word.
+* Fix - Pro: The report no longer counts on-hold orders.
+* Fix - Pro: "Only coupons with role rules" also finds coupons that only have limits, named customers or "Applies by itself for".
 
 = 3.1.0 - 26/12/2026 =
 * Improved - The plugin screens have a simpler design that matches WordPress. Settings, coupons and rules stay the same.
@@ -244,6 +251,9 @@ No. Your coupons, amounts and rules are kept. The settings are now at WPFactory 
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+A coupon's own "Not these roles" now always counts, also for customers with an exception in the store rules.
 
 = 3.1.0 =
 Simpler design for the plugin screens. Your coupons, rules and settings stay the same.

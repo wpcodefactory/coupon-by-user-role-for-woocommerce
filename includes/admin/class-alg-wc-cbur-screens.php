@@ -317,7 +317,7 @@ if ( ! class_exists( 'Alg_WC_CBUR_Screens' ) ) :
 				/**
 				 * Coupon meta keys that count as a role rule in the "Only coupons with role rules" filter.
 				 *
-				 * @since x.x.x
+				 * @since 3.1.1
 				 */
 				$keys = apply_filters( 'alg_wc_cbur_rule_meta_keys', array( '_alg_wc_coupon_by_user_role_amount', '_wpjup_wc_coupon_by_user_role_invalid', '_alg_wc_cbur_allowed_roles' ) );
 				foreach ( $keys as $key ) {
